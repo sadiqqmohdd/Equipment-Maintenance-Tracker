@@ -1,62 +1,110 @@
 # Equipment Maintenance Tracker
 
-A REST API for tracking equipment, maintenance requests, and technician actions.
+A REST API for managing equipment, maintenance requests, and technician actions.
 
-## Tech stack
+## Tech Stack
+
 - Python
 - FastAPI
 - PostgreSQL
 - Psycopg
+- Pydantic
 
-## API endpoints
+## Features
+
+- Manage equipment records.
+- Create and track maintenance requests.
+- Assign and record technician actions.
+- Retrieve, update, and delete records.
+- Handle invalid requests and missing records with appropriate HTTP status codes.
+- Connect to PostgreSQL using environment variables.
+
+## API Endpoints
 
 | Resource | Endpoints |
-| --- | --- |
+|---|---|
 | Equipment | GET, POST, PUT, DELETE |
 | Requests | GET, POST, PUT, DELETE |
 | Actions | GET, POST, PUT, DELETE |
 
-## Run locally
+## Installation
 
-Activate the virtual environment in Windows CMD:
+Clone the repository:
 
-    .venv\Scripts\activate.bat
+```bash
+git clone https://github.com/sadiqqmohdd/Equipment-Maintenance-Tracker.git
+cd Equipment-Maintenance-Tracker
+```
 
-Start the API:
+Create and activate a virtual environment:
 
-    python -m uvicorn app.main:app --reload
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
 
-Open the interactive API documentation at:
-http://127.0.0.1:8000/docs
+Install dependencies:
 
-## PostgreSQL setup
+```bash
+pip install -r requirements.txt
+```
 
-1. Install PostgreSQL and create a database.
-2. Run the SQL scripts in this order against that database:
+## PostgreSQL Setup
+
+1. Install PostgreSQL.
+2. Create a database.
+3. Execute the SQL scripts in this order:
+
    - `01_equipment.sql`
    - `02_request.sql`
    - `03_action.sql`
-3. Copy `.env.example` to `.env` and enter your database credentials.
 
-In Windows CMD:
+4. Create your environment file:
 
-```cmd
+```bash
 copy .env.example .env
 ```
 
-The API reads these settings from `.env` when connecting to PostgreSQL.
+5. Update `.env` with your PostgreSQL credentials:
 
-## Install dependencies
-
-Create and activate a virtual environment in Windows CMD:
-
-```cmd
-python -m venv .venv
-.venv\Scripts\activate.bat
+```env
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=your_database_name
+DB_USER=your_username
+DB_PASSWORD=your_password
 ```
 
-Install the required packages:
+Keep your actual `.env` file private. Never upload database passwords to GitHub.
 
-```cmd
-pip install -r requirements.txt
+## Run the Application
+
+Start the FastAPI server:
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+Open the interactive API documentation:
+
+http://127.0.0.1:8000/docs
+
+## Project Structure
+
+```text
+Equipment-Maintenance-Tracker/
+│
+├── app/
+│   ├── __init__.py
+│   ├── database.py
+│   └── main.py
+│
+├── 01_equipment.sql
+├── 02_request.sql
+├── 03_action.sql
+├── .env.example
+├── .gitignore
+├── requirements.txt
+├── test_db.py
+└── README.md
 ```
